@@ -38,19 +38,39 @@ function count(){
   $('#cnt').className='cnt'+(n>MAX?' sun':'');
   $('#preview').disabled=!n||n>MAX;
 }
+// 음력과 간지. 음력을 모르는 브라우저에서는 그 칸만 비워 둡니다.
+const EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const JI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+function lunar(d){
+  try{
+    const f=new Intl.DateTimeFormat('en-u-ca-dangi',{month:'numeric',day:'numeric'});
+    if(f.resolvedOptions().calendar!=='dangi')return '';
+    const p=Object.fromEntries(f.formatToParts(d).map(x=>[x.type,x.value])), m=parseInt(p.month), n=parseInt(p.day);
+    return m&&n?`음력${/bis/i.test(p.month)?' 윤달':''}\n${m}월 ${n}일`:'';
+  }catch{return ''}
+}
+function ganji(d){
+  const n=(Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+17)%60;
+  return `${'甲乙丙丁戊己庚辛壬癸'[n%10]}${'子丑寅卯辰巳午未申酉戌亥'[n%12]}日\n${JI[n%12]}의 날`;
+}
+function leaf(d){
+  $('#yr').textContent=`${d.getFullYear()}年`;$('#mo').textContent=`${d.getMonth()+1}月`;$('#en').textContent=EN[d.getMonth()];
+  $('#num').className='num '+tone(d);$('#num').textContent=d.getDate();
+  $('#ghost').textContent=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getDate();
+  $('#wd').className='wd '+tone(d);$('#wd').textContent=D[d.getDay()]+'요일';
+  $('#lunar').textContent=lunar(d);$('#ganji').textContent=ganji(d);
+}
 function drawToday(){
   const d=day(today), done=Object.hasOwn(real,today);
   if(!done)editing=false;
   if(done&&!editing)mode='done';else if(mode==='done')mode='write';
-  $('#mo').textContent=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'][d.getMonth()]+' '+d.getFullYear();
-  $('#wd').textContent=D[d.getDay()]+'요일';$('#wd').className='wd '+tone(d);
-  $('#num').textContent=d.getDate();$('#num').className='num '+tone(d);
+  leaf(d);
   const w=mode==='write';
   $('#txt').hidden=!w;$('#shown').hidden=w;$('#cnt').hidden=mode==='done';
   $('#shown').textContent=mode==='done'?real[today]:clean($('#txt').value);
   $('#b-write').hidden=mode==='done';$('#fix').hidden=mode!=='done';
   $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today .sheet').classList.toggle('dim',editing&&w);
-  $('#msg').textContent=mode!=='done'?'':'오늘의 한마디를 남겼어요.';
+  $('#msg').textContent=mode==='done'?'오늘의 한마디를 남겼어요':'오늘의 한마디';
   if(w){count();grow()}
 }
 const shift=(m,n)=>key(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7);
@@ -113,6 +133,7 @@ function drawList(){
   }
 }
 function draw(){
+  document.body.dataset.view=view;
   for(const v of ['today','list'])$('#v-'+v).hidden=v!==view;
   $$('nav button').forEach(b=>b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $$('[data-demo]').forEach(e=>e.hidden=!demo);

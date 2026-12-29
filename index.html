@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <title>오늘의 한마디</title>
 <meta name="description" content="하루에 한 문장, 50자만 남기는 기록">
-<meta name="theme-color" content="#fcfefb" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#1d3a2a" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#b7cdb6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#12251b" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="오늘의 한마디">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Serif+KR:wght@600;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-:root{--c0:#b9d8bd;--c1:#fcfefb;--c2:#12291b;--c3:#48634f;--c4:#cddfce;--c5:#17693a;--c6:#c4261b;--c7:#1f3fae;--c8:#fff;--c9:#767676;--c10:#111;--c11:#0a7d3f;--c12:#d9dcda;--c13:#5d635f;--c14:#c3c8c4;--c15:#d9dcda;--c16:#5d635f}
-@media(prefers-color-scheme:dark){:root{--c0:#10251a;--c1:#1d3a2a;--c2:#e9f5ea;--c3:#a9c7b0;--c4:#335642;--c5:#7fd39a;--c6:#ff9d8f;--c7:#a9c3ff;--c8:#0c1f14;--c9:#a9adaa;--c10:#fff;--c11:#8be0a6;--c12:#37443d;--c13:#aab5ae;--c14:#51645a;--c15:#37443d;--c16:#aab5ae}}
-:root{color-scheme:light dark;--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--bg:var(--c0);--paper:var(--c1);--ink:var(--c2);--soft:var(--c3);--line:var(--c4);--main:var(--c5);--red:var(--c6);--blue:var(--c7);--on:var(--c8);--t-hint:var(--c9);--t-type:var(--c10);--t-done:var(--c11);--say:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;--serif:"Nanum Myeongjo","AppleMyungjo",serif}
+/* 색: 밝은 화면 / 어두운 화면 */
+:root{color-scheme:light dark;--bg:#b7cdb6;--dot:#a5bfa5;--paper:#f3f1e6;--under:#dcdac9;--under2:#c9cbb8;--ink:#12291b;--soft:#48604d;--line:#cfd3c0;--main:#14603a;--on:#f3f1e6;--tin:#0f4a2c;--tin1:#2f7a52;--tin2:#093220;--red:#b8281c;--blue:#1f3fae;--off:#bfc3b5;--t-hint:#6f716a;--t-type:#111;--t-done:#0b6b38}
+@media(prefers-color-scheme:dark){:root{--bg:#12251b;--dot:#1b3327;--paper:#22392c;--under:#2f4a3a;--under2:#0b1811;--ink:#eef3e8;--soft:#b0c8b5;--line:#3d5a49;--main:#8fd6a8;--on:#0c1f14;--tin:#0a1a11;--tin1:#2c4a39;--tin2:#050d08;--red:#ff9d8f;--blue:#a9c3ff;--off:#4d6656;--t-hint:#a3ada5;--t-type:#fff;--t-done:#8be0a6}}
+:root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif;--say:var(--ui);--big:Anton,Impact,"Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--say);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:radial-gradient(var(--dot) 1.6px,transparent 2px) 0 0/22px 22px var(--bg);color:var(--ink);font:16px/1.6 var(--say);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:600px;margin:auto;padding:16px 16px calc(100px + var(--sab))}html{scroll-padding:calc(64px + var(--sat)) 0 calc(76px + var(--sab))}
 h1,h2{font:700 30px/1.2 var(--say);margin:0 0 16px}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -34,57 +35,79 @@ p{margin:0}.sun{color:var(--red)!important}.sat{color:var(--blue)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-view="today">
 <style>
 #head{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1.5px solid var(--ink);padding-top:var(--sat)}
 #head h1{font-size:18px;line-height:52px;margin:0;text-align:center}
+body[data-view=today] #head{display:none}
+body[data-view=today] main{padding-top:var(--sat)}
 </style>
 <header id="head"><h1>오늘의 한마디</h1></header>
 <main>
 <p class="note" id="fail" hidden>저장된 기록을 읽지 못했어요. 앱을 완전히 닫았다가 다시 열어 주세요.</p>
 
 <style>
-.sheet{background:var(--paper);border-radius:3px;box-shadow:0 5px 0 -1px var(--line),0 10px 0 -2px var(--paper),0 11px 0 -2px var(--line);padding:0 22px 24px;text-align:center}
-.month{display:flex;align-items:center;justify-content:space-between;margin:0 -22px;padding:14px 20px;background:var(--main);color:var(--on);border-radius:3px 3px 0 0;font-weight:600;font-size:clamp(19px,5.8vw,25px);line-height:1.2;letter-spacing:.06em}
-.month i{width:13px;height:13px;border-radius:50%;background:var(--bg);flex:none}
-.num{font:800 clamp(118px,39vw,178px)/1 var(--serif);letter-spacing:-.05em;margin:16px 0 8px}
-.wd{display:inline-block;padding:5px 18px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;margin-bottom:18px}
-.wd.sun{background:var(--red);color:var(--on)!important}.wd.sat{background:var(--blue);color:var(--on)!important}
-.say{border-top:1.5px solid var(--line);padding-top:20px;min-height:150px;display:grid;align-content:center}
-.say textarea,.say p{width:100%;font:600 clamp(21px,5.8vw,27px)/1.5 var(--say);letter-spacing:-.01em;text-align:center;margin:0}
-.say textarea{border:0;background:none;resize:none;outline-offset:4px;padding:0;overflow:hidden;display:block;color:var(--t-type);caret-color:var(--t-type)}
-.say p{color:var(--t-done)}
-.dim .month{background:var(--c12);color:var(--c13)}
-.dim .num{color:var(--c14)!important}
-.sheet.dim .wd{background:var(--c15);color:var(--c16)!important}
-.dim .say textarea{box-shadow:0 0 0 9px var(--paper),0 0 0 11px var(--main);border-radius:1px;outline:0}
-.fix{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 -8px;font-size:15px;line-height:30px;color:var(--soft)}
-#edit{min-height:30px;padding:0 11px;color:var(--ink);font-size:14px;position:relative;white-space:nowrap}
-#edit::after{content:"";position:absolute;inset:-9px}
-.pop{border:0;border-radius:8px;padding:26px 20px 20px;background:var(--paper);color:var(--ink);width:min(360px,calc(100% - 40px));text-align:center}
+.sheet{background:var(--paper);box-shadow:3px 4px 0 var(--under),7px 9px 0 var(--under2);text-align:center}
+.say{display:grid;align-content:center}
+.say textarea,.say p{width:100%;font:900 clamp(21px,6vw,25px)/1.5 var(--serif);text-align:center;margin:0}
+.say p{color:var(--t-done);text-wrap:balance}
+/* 못, 줄, 윗단 */
+#hang{max-width:400px;margin:auto}
+#hang>svg{display:block;margin:auto}
+.tin{position:relative;z-index:1;height:38px;margin:0 -3px;border-radius:3px;background:var(--tin);border-top:5px solid var(--tin1);border-bottom:5px solid var(--tin2);display:flex;align-items:center;justify-content:space-evenly}
+.tin i{width:46px;height:5px;border-radius:3px;background:#c4c9bd;box-shadow:0 2px 0 #59605a}
+#torn{position:absolute;left:0;top:-1px;width:100%;height:24px;z-index:1}
+#hang .sheet{position:relative;margin:0 5px;padding:28px 20px 0;color:var(--main);overflow:hidden}
+#wrap{margin:0 5px;box-shadow:3px 4px 0 var(--under),7px 9px 0 var(--under2)}#wrap .sheet{margin:0;box-shadow:none}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:7px;border-bottom:3px solid;font-family:var(--serif);font-weight:900;font-size:18px}
+.top #mo{font-size:32px;line-height:1.1}.top #en{font:700 13px/1 var(--ui);text-align:right;letter-spacing:.03em}.top #yr{text-align:left}
+.num,#ghost{font:400 clamp(120px,min(72vw,calc((100svh - 506px - var(--sat) - var(--sab))*.98)),282px)/1.02 var(--big);letter-spacing:-.01em}
+.num{position:relative}
+#ghost{position:absolute;left:0;right:0;transform:translate(9px,7px);opacity:.05}
+.info{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:58px;border-block:1.5px solid;font:600 14px/1.4 var(--serif)}
+.info #lunar{text-align:left;white-space:pre-line}.info #ganji{text-align:right;white-space:pre-line}
+.wd{font-weight:900;font-size:26px}
+#hang .say{min-height:112px;padding:14px 0 6px}
+.say textarea{border:0;background:none;resize:none;outline:0;padding:0;overflow:hidden;display:block;color:var(--t-type);caret-color:var(--main)}
+.say textarea::placeholder{color:var(--t-hint);opacity:1}
+.cnt{color:var(--soft);font-size:14px;line-height:20px;padding-bottom:8px;font-variant-numeric:tabular-nums}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -20px;padding:7px 8px 7px 20px;min-height:58px;background:var(--tin);color:#f3f1e6}
+.foot p{font:900 17px/1.3 var(--serif)}
+.foot button{border:0;min-height:44px;padding:0 14px;color:inherit;white-space:nowrap}
+.foot .go{background:#f3f1e6;color:#0f4a2c}
+.foot #edit{font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+#b-write{display:flex;gap:6px}
+.dim .foot{padding-left:8px}.dim .foot p{display:none}.dim #b-write{flex:1}.dim #b-write button{flex:1}
+.dim .top,.dim .num,.dim .info,.dim .info *{color:var(--off)!important}
+.dim #ghost{display:none}
+.dim .say textarea{box-shadow:0 0 0 7px var(--paper),0 0 0 9px var(--main);border-radius:1px}
+.pop{border:0;border-radius:4px;padding:26px 20px 20px;background:var(--paper);color:var(--ink);width:min(360px,calc(100% - 40px));text-align:center}
 .pop::backdrop{background:rgb(8 28 16/.62)}
 .pop strong{display:block;font-size:19px;line-height:1.4}
 .pop p{margin:8px 0 20px;font-size:15px;color:var(--soft)}
-.pop #swap-s{margin:16px 0 0;padding:16px 12px;border-block:1.5px solid var(--line);font-size:19px;font-weight:600;line-height:1.5;color:var(--t-done)}.pop #swap-s+p{margin-top:14px}
-.say textarea::placeholder{color:var(--t-hint);opacity:1}
-.cnt{color:var(--soft);font-size:15px;margin-top:10px;font-variant-numeric:tabular-nums}
-.under{margin-top:24px}.under p{text-align:center;margin-bottom:12px;font-weight:600}
+.pop #swap-s{margin:16px 0 0;padding:16px 12px;border-block:1.5px solid var(--line);font:900 20px/1.5 var(--serif);color:var(--t-done)}.pop #swap-s+p{margin-top:14px}
 </style>
 <section id="v-today">
-  <div class="sheet">
-    <div class="month"><i></i><span id="mo"></span><i></i></div>
-<div class="num" id="num"></div>
-<div class="wd" id="wd"></div>
-    <div class="say">
-      <textarea id="txt" rows="3" aria-label="오늘의 한마디" placeholder="예) 서두르지 않아도 결국 도착한다"></textarea>
-      <p id="shown" hidden></p>
-    </div>
-    <div class="cnt" id="cnt" aria-live="polite"></div>
-    <div class="fix" id="fix" hidden><span>자정 전까지 고칠 수 있어요</span><button id="edit">고치기</button></div>
-  </div>
-  <div class="under">
-    <p id="msg" aria-live="polite"></p>
-    <div class="row" id="b-write"><button id="quit" hidden>유지하기</button><button class="go" id="preview">등록하기</button></div>
+  <div id="hang">
+    <svg width="170" height="42" viewBox="0 0 170 42" aria-hidden="true"><path d="M85 12 6 42M85 12l79 30" stroke="#6b7566" stroke-width="2.500" fill="none"/><circle cx="85" cy="13" r="7" fill="#4d5148"/><circle cx="83" cy="11" r="2.500" fill="#c3c7ba"/></svg>
+    <div class="tin"><i></i><i></i></div>
+    <div id="wrap"><div class="sheet">
+      <svg id="torn" viewBox="0 0 350 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H350V19l-9 4-13-5-17 6-20-4-11 4-24-6-19 3-15-4-22 7-18-5-26 3-13-6-21 5-17-3-25 6-14-6-23 4-16-5-19 6z" fill="var(--under)"/><path d="M0 0H350V11l-14 5-22-5-16 4-28-5-20 6-25-5-19 3-30-4-17 6-24-5-21 3-26-5-18 6-23-5-27 4z" fill="var(--line)" opacity=".55"/></svg>
+      <div class="top"><span id="yr"></span><span id="mo"></span><span id="en" lang="en"></span></div>
+      <div id="ghost" aria-hidden="true"></div>
+      <div class="num" id="num"></div>
+      <div class="info"><span id="lunar"></span><span class="wd" id="wd"></span><span id="ganji"></span></div>
+      <div class="say">
+        <textarea id="txt" rows="2" aria-label="오늘의 한마디" placeholder="예) 서두르지 않아도&#10;결국 도착한다"></textarea>
+        <p id="shown" hidden></p>
+      </div>
+      <div class="cnt" id="cnt" aria-live="polite"></div>
+      <div class="foot">
+        <p id="msg" aria-live="polite"></p>
+        <div id="b-write"><button id="quit" hidden>유지하기</button><button class="go" id="preview">등록하기</button></div>
+        <div id="fix" hidden><button id="edit">자정까지 고치기</button></div>
+      </div>
+    </div></div>
   </div>
   <dialog class="pop" id="swap" aria-labelledby="swap-t">
     <strong id="swap-t">이 내용으로 바꾸시겠습니까?</strong>
@@ -116,9 +139,9 @@ p{margin:0}.sun{color:var(--red)!important}.sat{color:var(--blue)!important}
 .list ol{list-style:none;margin:0;padding:0 16px;background:var(--paper);border-radius:3px}
 .list li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0}
 .list li+li{border-top:1px solid var(--line)}
-.list time{font:800 30px/1 var(--serif);text-align:center}
+.list time{font:400 32px/1.1 var(--big);text-align:center;color:var(--main)}
 .list time small{display:block;font:600 13px/1.5 var(--say)}
-.list li p{font:600 17px/1.5 var(--say);color:var(--t-done)}
+.list li p{font:900 17px/1.5 var(--serif);color:var(--t-done)}
 .empty{background:var(--paper);border-radius:3px;padding:36px 20px;text-align:center;margin-top:16px}
 .empty button{margin-top:16px}
 .cal{background:var(--paper);border-radius:3px;padding:12px 12px 18px}
@@ -141,7 +164,7 @@ p{margin:0}.sun{color:var(--red)!important}.sat{color:var(--blue)!important}
 #leaf{margin-top:16px}
 #leaf .turn{display:flex;align-items:center;justify-content:space-between;margin:0 -14px}
 #leaf .sheet{padding:20px 22px}
-#leaf .say{flex:1;border-top:0;padding:0 4px;min-height:150px}
+#leaf .say{flex:1;padding:0 4px;min-height:150px}
 .days button.sel{box-shadow:inset 0 0 0 2px var(--ink)}
 </style>
 <section id="v-list" aria-label="모아보기" hidden>
@@ -182,10 +205,10 @@ p{margin:0}.sun{color:var(--red)!important}.sat{color:var(--blue)!important}
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--paper);border-top:1.5px solid var(--ink);padding-bottom:var(--sab)}
+nav{position:fixed;inset:auto 0 0;background:var(--paper);border-top:2px solid var(--tin);padding-bottom:var(--sab)}
 nav div{max-width:600px;margin:auto;display:flex}
-nav button{flex:1;border:0;border-radius:0;min-height:60px;padding:0 4px;color:var(--soft)}
-nav button[aria-current]{color:var(--ink);box-shadow:inset 0 5px 0 var(--main)}
+nav button{flex:1;border:0;font-weight:700;border-radius:0;min-height:60px;padding:0 4px;color:var(--soft)}
+nav button[aria-current]{background:var(--tin);color:#f3f1e6}
 nav button:focus-visible{outline-offset:-4px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(84px + var(--sab));max-width:460px;margin:auto;background:var(--ink);color:var(--paper);padding:13px 16px;border-radius:6px;text-align:center}
 </style>
