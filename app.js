@@ -126,6 +126,7 @@ function fillLeaf(){
   const ks=Object.keys(recs()).sort(), i=ks.indexOf(open), d=day(open);
   $('#d-say').textContent=recs()[open];$('#leaf').setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일의 한마디`);
   fit($('#d-say'),recs()[open],3);
+  $('#d-share').hidden=!!demo;
   $('#d-prev').disabled=i===0;$('#d-next').disabled=i===ks.length-1;
 }
 function openDay(k){if(!Object.hasOwn(recs(),k))return;open=k;month=k.slice(0,7);drawCal()}
@@ -185,6 +186,36 @@ const stopEdit=()=>{editing=false;$('#txt').value='';for(const p of $$('.pop'))i
 $('#edit').onclick=()=>{
   tick();real=read();if(!Object.hasOwn(real,today)){drawToday();return}
   editing=true;mode='write';put(DRAFT,'');$('#txt').value=real[today];drawToday();$('#txt').focus();
+};
+// 이미지로 공유하기
+const phoneShare=()=>matchMedia('(pointer:coarse)').matches&&!!navigator.canShare;
+let shareKey=null, shareSize='feed', shareFile=null, shareNo=0;
+async function drawCard(){
+  const no=++shareNo, d=day(shareKey), box=$('#pic');shareFile=null;$('#card-go').disabled=true;box.textContent='이미지를 만들고 있어요';
+  $$('#card [data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===shareSize));
+  try{
+    const {makeImage}=await import('./share.js');
+    const blob=await makeImage({date:d,text:recs()[shareKey],lunar:lunar(d),ganji:ganji(d),size:shareSize});
+    if(no!==shareNo)return;
+    shareFile=new File([blob],`오늘의한마디_${shareKey}.png`,{type:'image/png'});
+    const img=new Image();img.alt=`${d.getMonth()+1}월 ${d.getDate()}일 일력 이미지: ${recs()[shareKey]}`;img.onload=()=>URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(blob);
+    box.replaceChildren(img);$('#card-go').disabled=false;
+  }catch{if(no===shareNo)box.textContent='이미지를 만들지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'}
+}
+function openCard(k){if(!Object.hasOwn(recs(),k))return;shareKey=k;$('#card-go').textContent=phoneShare()?'공유하기':'이미지 저장';$('#card').showModal();drawCard()}
+$('#share').onclick=()=>{tick();if(mode==='done')openCard(today)};
+$('#d-share').onclick=()=>openCard(open);
+$$('#card [data-z]').forEach(b=>b.onclick=()=>{shareSize=b.dataset.z;drawCard()});
+$('#card-no').onclick=()=>$('#card').close();
+$('#card').addEventListener('close',()=>{shareNo++;$('#pic').replaceChildren()});
+$('#card-go').onclick=async()=>{
+  if(!shareFile)return;
+  if(phoneShare()&&navigator.canShare({files:[shareFile]})){
+    try{await navigator.share({files:[shareFile]});$('#card').close()}catch(e){if(e.name!=='AbortError'){$('#card').close();toast('공유하지 못했어요. 다시 눌러 주세요.')}}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(shareFile);a.download=shareFile.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000);
+  $('#card').close();toast('이미지를 저장했어요.');
 };
 $('#quit').onclick=()=>$('#keep').showModal();
 $('#keep-no').onclick=()=>{$('#keep').close();$('#txt').focus()};
@@ -254,3 +285,4 @@ const refit=()=>{
 };
 addEventListener('resize',refit);document.fonts?.addEventListener?.('loadingdone',refit);
 draw();
+setTimeout(()=>import('./share.js').catch(()=>{}),1500);
