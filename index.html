@@ -15,12 +15,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 /* 색: 밝은 화면 / 어두운 화면 */
-:root{color-scheme:light dark;--bg:#b7cdb6;--dot:#a5bfa5;--paper:#f3f1e6;--under:#dcdac9;--under2:#c9cbb8;--ink:#12291b;--soft:#48604d;--line:#cfd3c0;--main:#14603a;--on:#f3f1e6;--tin:#0f4a2c;--tin1:#2f7a52;--tin2:#093220;--red:#b8281c;--blue:#1f3fae;--off:#bfc3b5;--t-hint:#6f716a;--t-type:#111;--t-done:#0b6b38}
-@media(prefers-color-scheme:dark){:root{--bg:#12251b;--dot:#1b3327;--paper:#22392c;--under:#2f4a3a;--under2:#0b1811;--ink:#eef3e8;--soft:#b0c8b5;--line:#3d5a49;--main:#8fd6a8;--on:#0c1f14;--tin:#0a1a11;--tin1:#2c4a39;--tin2:#050d08;--red:#ff9d8f;--blue:#a9c3ff;--off:#4d6656;--t-hint:#a3ada5;--t-type:#fff;--t-done:#8be0a6}}
+:root{color-scheme:light dark;--bg:#b7cdb6;--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23a5bfa5' stroke-width='1.5'/%3E%3C/svg%3E");--foot:#14603a;--paper:#f3f1e6;--under:#dcdac9;--under2:#c9cbb8;--ink:#12291b;--soft:#48604d;--line:#cfd3c0;--main:#14603a;--on:#f3f1e6;--tin:#0f4a2c;--tin1:#2f7a52;--tin2:#093220;--red:#b8281c;--blue:#1f3fae;--off:#bfc3b5;--t-hint:#6f716a;--t-type:#111;--t-done:#111}
+@media(prefers-color-scheme:dark){:root{--bg:#12251b;--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%231d382a' stroke-width='1.5'/%3E%3C/svg%3E");--foot:#0a1a11;--paper:#22392c;--under:#2f4a3a;--under2:#0b1811;--ink:#eef3e8;--soft:#b0c8b5;--line:#3d5a49;--main:#8fd6a8;--on:#0c1f14;--tin:#0a1a11;--tin1:#2c4a39;--tin2:#050d08;--red:#ff9d8f;--blue:#a9c3ff;--off:#4d6656;--t-hint:#a3ada5;--t-type:#fff;--t-done:#fff}}
 :root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif;--say:var(--ui);--big:Anton,Impact,"Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:radial-gradient(var(--dot) 1.6px,transparent 2px) 0 0/22px 22px var(--bg);color:var(--ink);font:16px/1.6 var(--say);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--wall) var(--bg);color:var(--ink);font:16px/1.6 var(--say);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 main{max-width:600px;margin:auto;padding:16px 16px calc(100px + var(--sab))}html{scroll-padding:calc(64px + var(--sat)) 0 calc(76px + var(--sab))}
 h1,h2{font:700 30px/1.2 var(--say);margin:0 0 16px}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -49,7 +49,7 @@ body[data-view=today] main{padding-top:var(--sat)}
 <style>
 .sheet{background:var(--paper);box-shadow:3px 4px 0 var(--under),7px 9px 0 var(--under2);text-align:center}
 .say{display:grid;align-content:center}
-.say textarea,.say p{width:100%;font:900 clamp(21px,6vw,25px)/1.5 var(--serif);text-align:center;margin:0}
+.say textarea,.say p{width:100%;font:300 var(--fs,24px)/1.55 var(--say);letter-spacing:-.01em;text-align:center;margin:0}
 .say p{color:var(--t-done);text-wrap:balance}
 /* 못, 줄, 윗단 */
 #hang{max-width:400px;margin:auto}
@@ -67,15 +67,17 @@ body[data-view=today] main{padding-top:var(--sat)}
 .info{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:58px;border-block:1.5px solid;font:600 14px/1.4 var(--serif)}
 .info #lunar{text-align:left;white-space:pre-line}.info #ganji{text-align:right;white-space:pre-line}
 .wd{font-weight:900;font-size:26px}
-#hang .say{min-height:112px;padding:14px 0 6px}
+#hang .say{min-height:112px;padding:14px 0 6px;margin:0 -8px}
 .say textarea{border:0;background:none;resize:none;outline:0;padding:0;overflow:hidden;display:block;color:var(--t-type);caret-color:var(--main)}
 .say textarea::placeholder{color:var(--t-hint);opacity:1}
 .cnt{color:var(--soft);font-size:14px;line-height:20px;padding-bottom:8px;font-variant-numeric:tabular-nums}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -20px;padding:7px 8px 7px 20px;min-height:58px;background:var(--tin);color:#f3f1e6}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -20px;padding:7px 8px 7px 20px;min-height:58px;background:var(--foot);color:#f3f1e6}
 .foot p{font:900 17px/1.3 var(--serif)}
 .foot button{border:0;min-height:44px;padding:0 14px;color:inherit;white-space:nowrap}
 .foot .go{background:#f3f1e6;color:#0f4a2c}
-.foot #edit{font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+.foot #fix{flex:1}.foot #edit{width:100%;font-weight:500;font-size:15px;padding:0 10px;font-variant-numeric:tabular-nums}
+#edit u{text-underline-offset:4px}
+.done .foot{padding-left:8px}.done .foot p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #b-write{display:flex;gap:6px}
 .dim .foot{padding-left:8px}.dim .foot p{display:none}.dim #b-write{flex:1}.dim #b-write button{flex:1}
 .dim .top,.dim .num,.dim .info,.dim .info *{color:var(--off)!important}
@@ -85,7 +87,7 @@ body[data-view=today] main{padding-top:var(--sat)}
 .pop::backdrop{background:rgb(8 28 16/.62)}
 .pop strong{display:block;font-size:19px;line-height:1.4}
 .pop p{margin:8px 0 20px;font-size:15px;color:var(--soft)}
-.pop #swap-s{margin:16px 0 0;padding:16px 12px;border-block:1.5px solid var(--line);font:900 20px/1.5 var(--serif);color:var(--t-done)}.pop #swap-s+p{margin-top:14px}
+.pop #swap-s{margin:16px 0 0;padding:16px 12px;border-block:1.5px solid var(--line);font:300 20px/1.5 var(--say);color:var(--t-done)}.pop #swap-s+p{margin-top:14px}
 </style>
 <section id="v-today">
   <div id="hang">
@@ -105,7 +107,7 @@ body[data-view=today] main{padding-top:var(--sat)}
       <div class="foot">
         <p id="msg" aria-live="polite"></p>
         <div id="b-write"><button id="quit" hidden>유지하기</button><button class="go" id="preview">등록하기</button></div>
-        <div id="fix" hidden><button id="edit">자정까지 고치기</button></div>
+        <div id="fix" hidden><button id="edit"><u>오늘은 수정가능</u><span id="left"></span></button></div>
       </div>
     </div></div>
   </div>
@@ -141,7 +143,7 @@ body[data-view=today] main{padding-top:var(--sat)}
 .list li+li{border-top:1px solid var(--line)}
 .list time{font:400 32px/1.1 var(--big);text-align:center;color:var(--main)}
 .list time small{display:block;font:600 13px/1.5 var(--say)}
-.list li p{font:900 17px/1.5 var(--serif);color:var(--t-done)}
+.list li p{font:300 17px/1.5 var(--say);color:var(--t-done)}
 .empty{background:var(--paper);border-radius:3px;padding:36px 20px;text-align:center;margin-top:16px}
 .empty button{margin-top:16px}
 .cal{background:var(--paper);border-radius:3px;padding:12px 12px 18px}

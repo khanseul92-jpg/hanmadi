@@ -31,11 +31,29 @@ function drawBk(){
 }
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
 const grow=()=>{const t=$('#txt');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+// 글이 길어지면 정한 줄 수에 들어갈 때까지 글자를 줄입니다. (24px → 16px)
+function fit(el,text,lines){
+  const box=el.parentElement, m=document.createElement('p');
+  m.textContent=text||'가';m.style.cssText='position:absolute;visibility:hidden;width:'+el.clientWidth+'px';box.append(m);
+  let n=24;for(;;n--){box.style.setProperty('--fs',n+'px');if(n<=16||m.offsetHeight<=n*1.55*lines+2)break}
+  m.remove();
+}
+const cut=s=>{let a=seg?[...seg.segment(s)].map(x=>x.segment):[...s];while(len(clean(a.join('')))>MAX)a.pop();return a.join('')};
+let good='', full=false;
+// 50자를 넘는 입력은 받지 않습니다. 한글을 조합하는 중에는 그 글자가 끝난 뒤에 막습니다.
+function limit(composing){
+  const t=$('#txt');
+  if(len(clean(t.value))<=MAX){good=t.value;if(!composing)full=false;return}
+  full=true;if(composing)return;
+  const at=t.selectionStart, was=t.value.length;
+  t.value=len(clean(t.value))-MAX>2||len(clean(good))<MAX?cut(t.value):good;
+  const p=Math.max(0,Math.min(t.value.length,at-(was-t.value.length)));t.setSelectionRange(p,p);good=t.value;
+}
 
 function count(){
   const n=len(clean($('#txt').value));
-  $('#cnt').textContent=n>MAX?`${n-MAX}자만 줄여 주세요 (${n}/${MAX})`:`${n}/${MAX}`;
-  $('#cnt').className='cnt'+(n>MAX?' sun':'');
+  $('#cnt').textContent=full?`${MAX}자까지만 쓸 수 있어요 (${Math.min(n,MAX)}/${MAX})`:`${n}/${MAX}`;
+  $('#cnt').className='cnt'+(full?' sun':'');
   $('#preview').disabled=!n||n>MAX;
 }
 // 음력과 간지. 음력을 모르는 브라우저에서는 그 칸만 비워 둡니다.
@@ -60,6 +78,11 @@ function leaf(d){
   $('#wd').className='wd '+tone(d);$('#wd').textContent=D[d.getDay()]+'요일';
   $('#lunar').textContent=lunar(d);$('#ganji').textContent=ganji(d);
 }
+// 자정까지 남은 시간
+function drawLeft(){
+  const n=new Date(), t=Math.ceil((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/6e4), h=Math.floor(t/60), m=t%60;
+  $('#left').textContent=`(${[h&&h+'시간',m&&m+'분'].filter(Boolean).join(' ')} 남음)`;
+}
 function drawToday(){
   const d=day(today), done=Object.hasOwn(real,today);
   if(!done)editing=false;
@@ -69,9 +92,10 @@ function drawToday(){
   $('#txt').hidden=!w;$('#shown').hidden=w;$('#cnt').hidden=mode==='done';
   $('#shown').textContent=mode==='done'?real[today]:clean($('#txt').value);
   $('#b-write').hidden=mode==='done';$('#fix').hidden=mode!=='done';
-  $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today .sheet').classList.toggle('dim',editing&&w);
+  $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today .sheet').classList.toggle('dim',editing&&w);$('#v-today .sheet').classList.toggle('done',mode==='done');drawLeft();
   $('#msg').textContent=mode==='done'?'오늘의 한마디를 남겼어요':'오늘의 한마디';
-  if(w){count();grow()}
+  if(w){good=$('#txt').value;full=false;count();fit($('#txt'),$('#txt').value||$('#txt').placeholder,2);grow()}
+  else fit($('#shown'),$('#shown').textContent,2);
 }
 const shift=(m,n)=>key(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7);
 function drawCal(){
@@ -101,6 +125,7 @@ function fillLeaf(){
   $('#leaf').hidden=!open;if(!open)return;
   const ks=Object.keys(recs()).sort(), i=ks.indexOf(open), d=day(open);
   $('#d-say').textContent=recs()[open];$('#leaf').setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일의 한마디`);
+  fit($('#d-say'),recs()[open],3);
   $('#d-prev').disabled=i===0;$('#d-next').disabled=i===ks.length-1;
 }
 function openDay(k){if(!Object.hasOwn(recs(),k))return;open=k;month=k.slice(0,7);drawCal()}
@@ -146,8 +171,14 @@ function demoOn(){
   shown=100;draw();
 }
 
-$('#txt').value=get(DRAFT)||'';
-$('#txt').addEventListener('input',()=>{if(!editing)put(DRAFT,$('#txt').value);count();grow()});
+$('#txt').value=cut(get(DRAFT)||'');
+const typed=composing=>{
+  limit(composing);const v=$('#txt').value;
+  if(!editing&&!full||!editing&&!composing)put(DRAFT,v);
+  count();fit($('#txt'),v||$('#txt').placeholder,2);grow();
+};
+$('#txt').addEventListener('input',e=>typed(e.isComposing));
+$('#txt').addEventListener('compositionend',()=>typed(false));
 $('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('#txt').blur()}});
 $('#preview').onclick=()=>{if(!editing){$('#save').onclick();return}mode='check';drawToday();$('#swap-s').textContent=clean($('#txt').value);$('#swap').showModal()};
 const stopEdit=()=>{editing=false;$('#txt').value='';for(const p of $$('.pop'))if(p.open)p.close()};
@@ -215,8 +246,11 @@ $('#yes').onclick=async()=>{
   if(!await put(KEY,JSON.stringify(next))){toast('저장하지 못했어요.');return}
   real=next;demo=null;endAsk();draw();toast(`${n}개를 불러왔어요.`);
 };
-const tick=()=>{const k=key(new Date());if(k!==today){today=k;real=read();if(editing){stopEdit();toast('자정이 지나 어제의 한마디는 더 고칠 수 없어요.')}if(mode==='check')mode='write';draw()}};
+const tick=()=>{const k=key(new Date());if(k!==today){today=k;real=read();if(editing){stopEdit();toast('자정이 지나 어제의 한마디는 더 고칠 수 없어요.')}if(mode==='check')mode='write';draw()}else drawLeft()};
 setInterval(tick,20000);document.addEventListener('visibilitychange',tick);
-addEventListener('resize',()=>{if(view==='today'&&mode==='write')grow()});
-document.fonts?.ready.then(()=>{if(view==='today'&&mode==='write')grow()});
+const refit=()=>{
+  if(view==='today'){const w=mode==='write';fit(w?$('#txt'):$('#shown'),w?$('#txt').value||$('#txt').placeholder:$('#shown').textContent,2);if(w)grow()}
+  else if(!$('#leaf').hidden)fit($('#d-say'),$('#d-say').textContent,3);
+};
+addEventListener('resize',refit);document.fonts?.addEventListener?.('loadingdone',refit);
 draw();
