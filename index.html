@@ -61,13 +61,14 @@ body[data-view=today] main{padding-top:var(--sat)}
 #wrap{margin:0 5px;box-shadow:3px 4px 0 var(--under),7px 9px 0 var(--under2)}#wrap .sheet{margin:0;box-shadow:none}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:7px;border-bottom:3px solid;font-family:var(--serif);font-weight:900;font-size:18px}
 .top #mo{font-size:32px;line-height:1.1}.top #en{font:700 13px/1 var(--ui);text-align:right;letter-spacing:.03em}.top #yr{text-align:left}
-.num,#ghost{font:400 clamp(120px,min(72vw,calc((100svh - 506px - var(--sat) - var(--sab))*.98)),282px)/1.02 var(--big);letter-spacing:-.01em}
+.num,#ghost{font:400 clamp(120px,min(72vw,calc((100svh - 528px - var(--sat) - var(--sab))*.98)),282px)/1.02 var(--big);letter-spacing:-.01em}
 .num{position:relative}
 #ghost{position:absolute;left:0;right:0;transform:translate(9px,7px);opacity:.05}
 .info{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:58px;border-block:1.5px solid;font:600 14px/1.4 var(--serif)}
 .info #lunar{text-align:left;white-space:pre-line}.info #ganji{text-align:right;white-space:pre-line}
 .wd{font-weight:900;font-size:26px}
-#hang .say{min-height:112px;padding:14px 0 6px;margin:0 -8px}
+#hang .say{min-height:134px;padding:24px 0 14px;margin:0 -8px}
+#hang .done .say{min-height:162px;padding:28px 0}
 .say textarea{border:0;background:none;resize:none;outline:0;padding:0;overflow:hidden;display:block;color:var(--t-type);caret-color:var(--main)}
 .say textarea::placeholder{color:var(--t-hint);opacity:1}
 .cnt{color:var(--soft);font-size:14px;line-height:20px;padding-bottom:8px;font-variant-numeric:tabular-nums}
