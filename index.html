@@ -29,6 +29,8 @@ button{min-height:48px;padding:0 20px;border-radius:0;border:1.5px solid var(--m
 button.go{background:var(--main);color:var(--on);font-weight:800}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* 손가락이나 마우스로 누를 때는 선택 테두리를 숨깁니다. 키보드로 움직일 때만 보입니다. */
+.tap :focus-visible{outline:0!important}
 .sun{color:var(--red)!important}.sat{color:var(--blue)!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}

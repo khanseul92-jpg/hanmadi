@@ -234,6 +234,10 @@ $('#save').onclick=async()=>{
   if(!await put(KEY,JSON.stringify(next))){$('#swap').close();toast('저장하지 못했어요. 폰의 저장 공간을 확인해 주세요.');return}
   real=next;stopEdit();put(DRAFT,'');drawToday();
 };
+// 누르는 중인지 키보드로 움직이는 중인지에 따라 선택 테두리를 보이거나 숨깁니다.
+const root=document.documentElement;
+addEventListener('pointerdown',()=>root.classList.add('tap'),true);
+addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))root.classList.remove('tap')},true);
 $$('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw();scrollTo(0,0)});
 const endFind=()=>{finding=false;$('#find').value='';shown=100};
 const setSort=v=>{sort=v;put(SORT,v);if(v==='cal')endFind();else{order=v;put(ORDER,v)}drawList()};
