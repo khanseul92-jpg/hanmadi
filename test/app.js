@@ -30,15 +30,14 @@ function drawBk(){
   m.textContent=`마지막 백업 ${last.replace(/-/g,'.')}. 기록은 이 폰에만 있어요.`;
 }
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
-const grow=()=>{const t=$('#txt');clear('#under',t.value||t.placeholder);t.style.height='auto';t.style.height=t.scrollHeight+'px'};
+const grow=()=>{const t=$('#txt');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 // 글이 길어지면 정한 줄 수에 들어갈 때까지 글자를 줄입니다. (22px → 16px)
 function fit(el,text,lines,max=22){
   const box=el.parentElement, m=document.createElement('p');
   m.textContent=text||'가';m.style.cssText='position:absolute;visibility:hidden;width:'+el.clientWidth+'px';box.append(m);
-  const lh=parseFloat(getComputedStyle(m).lineHeight), today=box.parentElement.id==='talk';
+  const lh=parseFloat(getComputedStyle(m).lineHeight), today=box.id==='pad';
   let n=today?Math.min(21,Math.floor(lh*.69)):max;
   for(;;n--){box.style.setProperty('--fs',n+'px');if(n<=15||m.offsetHeight<=(today?lh:n*1.5)*lines+2)break}
-  if(today)box.style.setProperty('--row',Math.max(0,Math.floor((4-Math.round(m.offsetHeight/lh))/2)));
   m.remove();
 }
 const cut=s=>{let a=seg?[...seg.segment(s)].map(x=>x.segment):[...s];while(len(clean(a.join('')))>MAX)a.pop();return a.join('')};
@@ -76,9 +75,9 @@ function ganji(d){
 }
 // 원고지처럼 한 칸에 한 글자씩 넣습니다.
 function cells(q,a,n){const el=$(q);el.setAttribute('role','img');el.setAttribute('aria-label',a.join('')||'없음');el.replaceChildren(...Array.from({length:n},(_,i)=>{const e=document.createElement('i');e.textContent=a[i]||'';return e}))}
-$('#paper').innerHTML=('<div>'+'<i></i>'.repeat(15)+'</div>').repeat(4);
-// 글자 뒤의 원고지 칸을 비웁니다.
-const clear=(q,t)=>{const x=document.createElement('span');x.textContent=t;$(q).replaceChildren(x)};
+$('#paper').innerHTML=('<div>'+'<i></i>'.repeat(15)+'</div>').repeat(5);
+// 입력란의 빈 곳을 눌러도 바로 쓸 수 있습니다.
+$('#pad').onclick=()=>{if(mode==='write')$('#txt').focus()};
 function leaf(d){
   $('#yr').textContent=`${d.getFullYear()}年`;$('#mo').textContent=`${d.getMonth()+1}月`;$('#en').textContent=EN[d.getMonth()];
   $('#num').className='num '+tone(d);$('#num').textContent=d.getDate();
@@ -99,7 +98,7 @@ function drawToday(){
   leaf(d);
   const w=mode==='write';
   $('#txt').hidden=!w;$('#shown').hidden=w;$('#cnt').hidden=mode==='done';
-  $('#under').hidden=!w;clear('#shown',mode==='done'?real[today]:clean($('#txt').value));
+  $('#shown').textContent=mode==='done'?real[today]:clean($('#txt').value);$('#pad').style.cursor=w?'':'default';
   $('#b-write').hidden=mode==='done';$('#fix').hidden=mode!=='done';
   $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today').classList.toggle('dim',editing&&w);drawLeft();
   $('#msg').textContent=mode==='done'?'오늘의 한마디를 남겼어요':'오늘의 한마디';
