@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>오늘의 한마디</title>
 <meta name="description" content="하루에 한 문장, 50자만 남기는 기록">
-<meta name="theme-color" content="#b7cdb6" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#12251b" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f6f3df" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#16291f" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -15,108 +15,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 /* 색: 밝은 화면 / 어두운 화면 */
-:root{color-scheme:light dark;--bg:#b7cdb6;--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%23a5bfa5' stroke-width='1.5'/%3E%3C/svg%3E");--foot:#14603a;--paper:#f3f1e6;--under:#dcdac9;--under2:#c9cbb8;--ink:#12291b;--soft:#48604d;--line:#cfd3c0;--main:#14603a;--on:#f3f1e6;--tin:#0f4a2c;--tin1:#2f7a52;--tin2:#093220;--red:#b8281c;--blue:#1f3fae;--off:#bfc3b5;--t-hint:#6f716a;--t-type:#111;--t-done:#111}
-@media(prefers-color-scheme:dark){:root{--bg:#12251b;--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 7v12M7 13h12' stroke='%231d382a' stroke-width='1.5'/%3E%3C/svg%3E");--foot:#0a1a11;--paper:#22392c;--under:#2f4a3a;--under2:#0b1811;--ink:#eef3e8;--soft:#b0c8b5;--line:#3d5a49;--main:#8fd6a8;--on:#0c1f14;--tin:#0a1a11;--tin1:#2c4a39;--tin2:#050d08;--red:#ff9d8f;--blue:#a9c3ff;--off:#4d6656;--t-hint:#a3ada5;--t-type:#fff;--t-done:#fff}}
-:root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif;--say:var(--ui);--big:Anton,Impact,"Arial Narrow",sans-serif}
+:root{color-scheme:light dark;--paper:#f6f3df;--ink:#12291b;--soft:#48604d;--line:#b9cdb9;--main:#14603a;--on:#f6f3df;--has:#c5dbc3;--red:#b8281c;--blue:#1f3fae;--off:#c9cdb8;--t-hint:#6a7366;--t-type:#111;--t-done:#111}
+@media(prefers-color-scheme:dark){:root{--paper:#16291f;--ink:#eef3e8;--soft:#b0c8b5;--line:#3d5a49;--main:#8fd6a8;--on:#0c1f14;--has:#2f5a43;--red:#ff9d8f;--blue:#a9c3ff;--off:#3f5748;--t-hint:#a3ada5;--t-type:#fff;--t-done:#fff}}
+:root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif;--big:Anton,Impact,"Arial Narrow",sans-serif;--nav:60px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--wall) var(--bg);color:var(--ink);font:16px/1.6 var(--say);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:600px;margin:auto;padding:16px 16px calc(100px + var(--sab))}html{scroll-padding:calc(64px + var(--sat)) 0 calc(76px + var(--sab))}
-h1,h2{font:700 30px/1.2 var(--say);margin:0 0 16px}
+html{background:var(--paper);scroll-padding:calc(64px + var(--sat)) 0 calc(76px + var(--sab))}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:480px;margin:auto;padding:10px 16px calc(var(--nav) + 28px + var(--sab))}
+h1,h2,h3,p{margin:0}
 button,select,input,textarea{font:inherit;color:inherit}
-button{min-height:48px;padding:0 20px;border-radius:6px;border:1.5px solid var(--ink);background:none;font-weight:600;cursor:pointer}
-button.go{background:var(--ink);color:var(--paper)}
-button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:3px solid var(--main);outline-offset:2px}
-p{margin:0}.sun{color:var(--red)!important}.sat{color:var(--blue)!important}
+button{min-height:48px;padding:0 20px;border-radius:0;border:1.5px solid var(--main);background:none;color:var(--main);font-weight:600;cursor:pointer}
+button.go{background:var(--main);color:var(--on);font-weight:800}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sun{color:var(--red)!important}.sat{color:var(--blue)!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}
-.note{background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:6px;margin-bottom:16px;font-size:15px}
-.note button{min-height:44px;border-color:currentColor;margin-top:8px}
+.note{background:var(--main);color:var(--on);padding:10px 14px;margin-bottom:14px;font-size:15px}
+.note button{min-height:44px;border-color:currentColor;color:inherit;margin-top:8px}
+/* 두 줄 선과 테두리 상자 */
+.two{border-block:4px double var(--main);color:var(--main);min-height:46px;display:flex;align-items:center;font-family:var(--serif);font-weight:900}
+.box{border:2px solid var(--main);color:var(--main);display:flex;flex-direction:column}
+.box>h2{font:900 18px/34px var(--serif);letter-spacing:.08em;text-align:center;border-bottom:1.5px solid}
+.cells{display:flex;border-top:1.5px solid var(--main);min-height:46px}
+.cells button{border:0;min-height:46px;padding:0 6px;font-size:15px}
+.cells>*+*{border-left:1.5px solid var(--main)!important}
+.cells>[hidden]+*{border-left:0!important}
+.cells button:focus-visible{outline-offset:-4px}
+.say p,.say textarea{font:300 var(--fs,22px)/1.5 var(--ui);letter-spacing:-.01em;text-align:center}
+.say p{color:var(--t-done);text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-view="today">
 <style>
-#head{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1.5px solid var(--ink);padding-top:var(--sat)}
-#head h1{font-size:18px;line-height:52px;margin:0;text-align:center}
+#head{position:sticky;top:0;z-index:2;background:var(--paper);padding:calc(10px + var(--sat)) 16px 0}
+#head h1{max-width:448px;margin:auto;font-size:21px;justify-content:center}
 body[data-view=today] #head{display:none}
-body[data-view=today] main{padding-top:var(--sat)}
+body[data-view=today] main{padding-top:calc(10px + var(--sat));padding-bottom:calc(var(--nav) + var(--sab))}
 </style>
-<header id="head"><h1>오늘의 한마디</h1></header>
+<header id="head"><h1 class="two">오늘의 한마디</h1></header>
 <main>
 <p class="note" id="fail" hidden>저장된 기록을 읽지 못했어요. 앱을 완전히 닫았다가 다시 열어 주세요.</p>
 
 <style>
-.sheet{background:var(--paper);box-shadow:3px 4px 0 var(--under),7px 9px 0 var(--under2);text-align:center}
-.say{display:grid;align-content:center}
-.say textarea,.say p{width:100%;font:300 var(--fs,24px)/1.55 var(--say);letter-spacing:-.01em;text-align:center;margin:0}
-.say p{color:var(--t-done);text-wrap:balance}
-/* 못, 줄, 윗단 */
-#hang{max-width:400px;margin:auto}
-#hang>svg{display:block;margin:auto}
-.tin{position:relative;z-index:1;height:38px;margin:0 -3px;border-radius:3px;background:var(--tin);border-top:5px solid var(--tin1);border-bottom:5px solid var(--tin2);display:flex;align-items:center;justify-content:space-evenly}
-.tin i{width:46px;height:5px;border-radius:3px;background:#c4c9bd;box-shadow:0 2px 0 #59605a}
-#torn{position:absolute;left:0;top:-1px;width:100%;height:24px;z-index:1}
-#hang .sheet{position:relative;margin:0 5px;padding:28px 20px 0;color:var(--main);overflow:hidden}
-#wrap{margin:0 5px;box-shadow:3px 4px 0 var(--under),7px 9px 0 var(--under2)}#wrap .sheet{margin:0;box-shadow:none}
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-bottom:7px;border-bottom:3px solid;font-family:var(--serif);font-weight:900;font-size:18px}
-.top #mo{font-size:32px;line-height:1.1}.top #en{font:700 13px/1 var(--ui);text-align:right;letter-spacing:.03em}.top #yr{text-align:left}
-.num,#ghost{font:400 clamp(120px,min(72vw,calc((100svh - 528px - var(--sat) - var(--sab))*.98)),282px)/1.02 var(--big);letter-spacing:-.01em}
-.num{position:relative}
-#ghost{position:absolute;left:0;right:0;transform:translate(9px,7px);opacity:.05}
-.info{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:58px;border-block:1.5px solid;font:600 14px/1.4 var(--serif)}
-.info #lunar{text-align:left;white-space:pre-line}.info #ganji{text-align:right;white-space:pre-line}
-.wd{font-weight:900;font-size:26px}
-#hang .say{min-height:134px;padding:24px 0 14px;margin:0 -8px}
-#hang .done .say{min-height:162px;padding:28px 0}
-.say textarea{border:0;background:none;resize:none;outline:0;padding:0;overflow:hidden;display:block;color:var(--t-type);caret-color:var(--main)}
+/* 오늘: 종이 한 장이 화면을 채웁니다 */
+#v-today{display:flex;flex-direction:column;min-height:calc(100svh - var(--nav) - 10px - var(--sat) - var(--sab))}
+.top{flex:none;display:grid;grid-template-columns:1fr auto 1fr;font-size:22px}
+.top #mo{font-size:27px;line-height:1}.top #en{font:800 clamp(12px,3.8vw,15px)/1 var(--ui);text-align:right}
+.day{flex:1;display:grid;place-items:center;overflow:hidden;font:400 clamp(104px,min(63vw,calc((100svh - var(--fix,494px) - var(--sat) - var(--sab))*.98)),300px)/1.04 var(--big);letter-spacing:-.01em}
+.day>*{grid-area:1/1}.num{position:relative;color:var(--main)}
+#ghost{color:var(--main);opacity:.055;transform:translate(9px,7px)}
+.info{flex:none;display:flex;border:4px double var(--main);color:var(--main);min-height:60px;font:700 14px/1.35 var(--ui)}
+.info>*{flex:1;display:grid;place-content:center;white-space:pre-line;text-align:center;padding:0 4px}
+.info>*+*{border-left:1.5px solid var(--main)}.info>:empty{display:none}
+.info .wd{flex:1.25;font:900 25px/1 var(--serif);color:var(--main)}
+#talk{flex:none;margin:9px 0 10px}
+#talk .say{position:relative;min-height:122px;padding:8px 12px;display:grid;align-content:center}
+.say textarea{width:100%;border:0;border-radius:0;background:none;resize:none;outline:0;padding:0;overflow:hidden;display:block;color:var(--t-type);caret-color:var(--main)}
 .say textarea::placeholder{color:var(--t-hint);opacity:1}
-.cnt{color:var(--soft);font-size:14px;line-height:20px;padding-bottom:8px;font-variant-numeric:tabular-nums}
-.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -20px;padding:7px 8px 7px 20px;min-height:58px;background:var(--foot);color:#f3f1e6}
-.foot p{font:900 17px/1.3 var(--serif)}
-.foot button{border:0;min-height:44px;padding:0 14px;color:inherit;white-space:nowrap}
-.foot .go{background:#f3f1e6;color:#0f4a2c}
-.foot #fix{flex:1;display:flex;align-items:center;gap:4px}.foot #share{flex:none;font-size:15px}.foot #edit{flex:1;font-weight:500;font-size:14px;line-height:1.35;white-space:normal;padding:0 6px;font-variant-numeric:tabular-nums}
-#edit u,#left{white-space:nowrap}#edit u{text-underline-offset:4px}
-#card{width:min(400px,calc(100% - 28px));padding:20px 16px 16px}
-#card .seg{margin:14px 0 12px}#card .row>*{flex:1 1 100px;padding:0 10px}#card .seg button{font-size:15px}
-#pic{display:grid;place-items:center;height:min(46svh,430px)}#pic img{display:block;max-width:100%;max-height:min(46svh,430px);border-radius:3px;box-shadow:0 0 0 1px var(--line)}
-#card p{margin:12px 0 14px;font-size:14px}
-#d-share{display:block;margin:0 auto;min-height:44px;font-size:15px}
-.done .foot{padding-left:8px}.done .foot p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#b-write{display:flex;gap:6px}
-.dim .foot{padding-left:8px}.dim .foot p{display:none}.dim #b-write{flex:1}.dim #b-write button{flex:1}
-.dim .top,.dim .num,.dim .info,.dim .info *{color:var(--off)!important}
-.dim #ghost{display:none}
-.dim .say textarea{box-shadow:0 0 0 7px var(--paper),0 0 0 9px var(--main);border-radius:1px}
-.pop{border:0;border-radius:4px;padding:26px 20px 20px;background:var(--paper);color:var(--ink);width:min(360px,calc(100% - 40px));text-align:center}
+#talk.warn .say{padding-bottom:28px}
+#over{position:absolute;inset:auto 0 5px;text-align:center;font-size:14px;line-height:20px;font-weight:600;color:var(--red)}
+.cnt{flex:1;display:grid;place-items:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#b-write,#fix{display:flex;flex:none}#fix{flex:1}
+#b-write button{padding:0 14px}#preview{min-width:116px}#b-write>*+*,#fix>*+*{border-left:1.5px solid var(--main)}
+#edit{flex:1;line-height:1.3;font-variant-numeric:tabular-nums}#edit u{text-underline-offset:4px}#edit u,#left{display:inline-block}
+#share{flex:0 0 116px;font-weight:800}
+#ad{flex:none;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);height:74px;color:var(--main);line-height:1.35}
+#ad b{flex:none;width:50px;height:50px;display:grid;place-items:center;background:var(--main);color:var(--on);font:900 24px/1 var(--serif)}
+#ad strong{display:block;font:900 18px/1.35 var(--serif)}#ad span{font-size:14px}
+@media(max-height:660px){#v-today{--fix:460px}#ad{height:56px}#ad b{width:40px;height:40px;font-size:20px}#talk{margin:7px 0 8px}.info{min-height:54px}#talk .say{min-height:112px}}
+.dim .top,.dim .num,.dim .info,.dim .info *,.dim #ad{color:var(--off)!important;border-color:var(--off)!important}
+.dim #ghost{display:none}.dim #ad b{background:var(--off);color:var(--paper)}
+.dim #talk{outline:2px solid var(--main)}
+/* 대화상자 */
+.pop{border:2px solid var(--main);padding:24px 18px 18px;background:var(--paper);color:var(--ink);width:min(360px,calc(100% - 40px));text-align:center}
 .pop::backdrop{background:rgb(8 28 16/.62)}
 .pop strong{display:block;font-size:19px;line-height:1.4}
 .pop p{margin:8px 0 20px;font-size:15px;color:var(--soft)}
-.pop #swap-s{margin:16px 0 0;padding:16px 12px;border-block:1.5px solid var(--line);font:300 20px/1.5 var(--say);color:var(--t-done)}.pop #swap-s+p{margin-top:14px}
+.pop #swap-s{margin:16px 0 0;padding:16px 8px;border-block:4px double var(--main);font:300 20px/1.5 var(--ui);color:var(--t-done);text-wrap:balance}.pop #swap-s+p{margin-top:14px}
+#card{width:min(400px,calc(100% - 28px));padding:20px 16px 16px}
+#card .seg{margin:14px 0 12px}#card .row>*{flex:1 1 100px;padding:0 10px}#card .seg button{font-size:15px}
+#pic{display:grid;place-items:center;height:min(46svh,430px)}#pic img{display:block;max-width:100%;max-height:min(46svh,430px);box-shadow:0 0 0 1px var(--line)}
+#card p{margin:12px 0 14px;font-size:14px}
 </style>
 <section id="v-today">
-  <div id="hang">
-    <svg width="170" height="42" viewBox="0 0 170 42" aria-hidden="true"><path d="M85 12 6 42M85 12l79 30" stroke="#6b7566" stroke-width="2.500" fill="none"/><circle cx="85" cy="13" r="7" fill="#4d5148"/><circle cx="83" cy="11" r="2.500" fill="#c3c7ba"/></svg>
-    <div class="tin"><i></i><i></i></div>
-    <div id="wrap"><div class="sheet">
-      <svg id="torn" viewBox="0 0 350 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H350V19l-9 4-13-5-17 6-20-4-11 4-24-6-19 3-15-4-22 7-18-5-26 3-13-6-21 5-17-3-25 6-14-6-23 4-16-5-19 6z" fill="var(--under)"/><path d="M0 0H350V11l-14 5-22-5-16 4-28-5-20 6-25-5-19 3-30-4-17 6-24-5-21 3-26-5-18 6-23-5-27 4z" fill="var(--line)" opacity=".55"/></svg>
-      <div class="top"><span id="yr"></span><span id="mo"></span><span id="en" lang="en"></span></div>
-      <div id="ghost" aria-hidden="true"></div>
-      <div class="num" id="num"></div>
-      <div class="info"><span id="lunar"></span><span class="wd" id="wd"></span><span id="ganji"></span></div>
-      <div class="say">
-        <textarea id="txt" rows="2" aria-label="오늘의 한마디" placeholder="예) 서두르지 않아도&#10;결국 도착한다"></textarea>
-        <p id="shown" hidden></p>
-      </div>
-      <div class="cnt" id="cnt" aria-live="polite"></div>
-      <div class="foot">
-        <p id="msg" aria-live="polite"></p>
-        <div id="b-write"><button id="quit" hidden>유지하기</button><button class="go" id="preview">등록하기</button></div>
-        <div id="fix" hidden><button id="edit"><u>오늘은 수정가능</u><span id="left"></span></button><button class="go" id="share">공유하기</button></div>
-      </div>
-    </div></div>
+  <div class="top two"><span id="yr"></span><span id="mo"></span><span id="en" lang="en"></span></div>
+  <div class="day"><span id="ghost" aria-hidden="true"></span><span class="num" id="num"></span></div>
+  <div class="info"><span class="wd" id="wd"></span><span id="lunar"></span><span id="ganji"></span></div>
+  <div class="box" id="talk">
+    <h2>오늘의 한마디</h2>
+    <div class="say">
+      <textarea id="txt" rows="1" aria-label="오늘의 한마디" placeholder="예) 서두르지 않아도 결국 도착한다"></textarea>
+      <p id="shown" hidden></p>
+      <span id="over" role="status" hidden></span>
+    </div>
+    <div class="cells">
+      <span class="cnt" id="cnt"></span>
+      <div id="b-write"><button id="quit" hidden>유지하기</button><button class="go" id="preview">등록하기</button></div>
+      <div id="fix" hidden><button id="edit"><u>수정가능</u> <span id="left"></span></button><button id="share">공유하기</button></div>
+    </div>
+    <p class="sr" id="msg" aria-live="polite"></p>
   </div>
+  <!-- 광고 자리. 지금은 오늘의 한마디 소개가 들어 있습니다. -->
+  <aside id="ad" aria-label="오늘의 한마디 소개"><b aria-hidden="true">한</b><div><strong>오늘의 한마디</strong><span>당신의 하루를 한 줄로 모읍니다</span></div></aside>
   <dialog class="pop" id="swap" aria-labelledby="swap-t">
     <strong id="swap-t">이 내용으로 바꾸시겠습니까?</strong>
     <p id="swap-s"></p>
@@ -131,94 +134,100 @@ body[data-view=today] main{padding-top:var(--sat)}
 </section>
 
 <style>
-.seg{display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:12px}
-.seg button{flex:1;border:0;border-radius:0;min-height:44px;padding:0 8px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+/* 모아보기 */
+.seg{display:flex;border:2px solid var(--main);margin-bottom:10px}
+.seg button{flex:1;border:0;min-height:44px;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--main);color:var(--on);font-weight:800}
 .seg button:focus-visible{outline-offset:-4px}
-.field{width:100%;min-height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
-.bar .field{flex:1}#f-no{flex:none;border:0;padding:0 8px 0 10px}
-.bar h3{font:700 19px/1.2 var(--say);margin:0;white-space:nowrap}
-.ord{display:flex;margin:0 -8px 0 auto}
-.ord button{border:0;padding:0 8px;font-size:15px;font-weight:400;color:var(--soft)}
-.ord button[aria-pressed=true]{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-#sbar{justify-content:flex-end}
-.list h3{font:700 19px/1.2 var(--say);margin:26px 0 8px}
-.list ol{list-style:none;margin:0;padding:0 16px;background:var(--paper);border-radius:3px}
-.list li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0}
-.list li+li{border-top:1px solid var(--line)}
-.list time{font:400 32px/1.1 var(--big);text-align:center;color:var(--main)}
-.list time small{display:block;font:600 13px/1.5 var(--say)}
-.list li p{font:300 17px/1.5 var(--say);color:var(--t-done)}
-.empty{background:var(--paper);border-radius:3px;padding:36px 20px;text-align:center;margin-top:16px}
+.arw{border:0;padding:0;width:44px;min-height:44px;flex:none;display:grid;place-items:center}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tool{display:flex;gap:20px;border-bottom:1.5px solid var(--main);margin-bottom:10px}
+.tool button{border:0;padding:0;min-height:44px;font-size:15px;font-weight:500}
+.tool button[aria-pressed=true]{font-weight:800;box-shadow:inset 0 -4px}
+#f-open{margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:600}
+#fbar{display:flex;margin-bottom:10px}
+.field{flex:1;min-height:48px;padding:0 12px;border:2px solid var(--main);border-radius:0;background:var(--paper);-webkit-appearance:none;appearance:none}
+#f-no{border:0;padding:0 4px 0 14px}
+/* 월별보기 */
+#cal{--w:clamp(38px,calc(34vw - 71px),62px);display:grid;grid-template-columns:var(--w) minmax(0,1fr);gap:0 clamp(6px,3vw,12px)}
+#m-en{writing-mode:vertical-rl;transform:rotate(180deg);place-self:center;font:400 calc(var(--w)*1.06)/var(--w) var(--big);letter-spacing:.02em;color:var(--main);white-space:nowrap}
+#cal header{justify-content:space-between}
+#cal header strong{font-size:clamp(17px,5.4vw,21px);line-height:1.2;white-space:nowrap}#cal header .arw{width:36px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.days b{font-size:14px;line-height:30px;color:var(--main)}
+.days button{border:0;padding:0;min-height:46px;font-size:17px;font-weight:400;position:relative;isolation:isolate;opacity:.8}
+.days button.later{opacity:.42}
+.days button::before{content:"";position:absolute;z-index:-1;inset:0;margin:auto;box-sizing:border-box;width:min(35px,94%);aspect-ratio:1;height:fit-content;border-radius:50%}
+.days button.has{font-weight:600;opacity:1}.days button.has::before{border:2px solid}
+.days button.now{font-weight:600;opacity:1}.days button.now::before{border:2px dashed}
+.days button.sel::before{background:var(--has)}
+.days button.now.has{color:var(--on)!important}.days button.now.has::before{border-style:solid;border-color:var(--main);background:var(--main)}
+.days button.now.sel::before{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--main)}
+#belt{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:44px;margin-top:10px;border-block:1.5px solid;color:var(--main);font:700 14px/1 var(--ui);font-variant-numeric:tabular-nums}
+#belt span{font-family:var(--serif);font-weight:900}#belt div{flex:1;display:flex;gap:2px}
+#belt i{flex:1;height:16px;border:1px solid var(--main);opacity:.5}#belt i.on{background:var(--main);opacity:1}
+#leaf{margin-top:10px}
+#leaf .say{display:flex;align-items:center;justify-content:space-between;min-height:112px}
+#leaf .say p{flex:1}
+#m-sum{flex:1;display:grid;place-items:center;font-size:15px;font-weight:600}#d-share{flex:0 0 116px;font-weight:800}
+/* 목록 */
+.tb{border:2px solid var(--main);color:var(--main);margin-bottom:14px}
+.tb h3{display:flex;justify-content:space-between;align-items:center;min-height:38px;padding:0 12px;font:900 16px/1.2 var(--serif)}
+.tb h3 small{font:700 14px/1 var(--ui)}
+.tb ol{list-style:none;margin:0;padding:0}
+.tb li{display:grid;grid-template-columns:72px minmax(0,1fr);border-top:1.5px solid var(--main);min-height:68px}
+.tb time{display:flex;align-items:center;justify-content:center;gap:5px;border-right:1.5px solid var(--main);font:400 31px/1 var(--big)}
+.tb time small{font:700 13px/1 var(--ui)}
+.tb li p{align-self:center;padding:9px 12px;font:300 17px/1.45 var(--ui);color:var(--t-done);text-wrap:pretty}
+.empty{border:2px solid var(--main);padding:36px 20px;text-align:center}
 .empty button{margin-top:16px}
-.cal{background:var(--paper);border-radius:3px;padding:12px 12px 18px}
-.cal header{display:flex;align-items:center;justify-content:space-between}
-.cal header strong{font:700 20px/1.2 var(--say)}
-.arw{border:0;padding:0;width:48px;min-height:48px;flex:none;display:grid;place-items:center}
-.arw svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.days b{font-size:14px;padding:6px 0}
-.days button{border:0;padding:0;min-height:48px;font-weight:400;color:var(--soft);position:relative;opacity:1}
-.days button.later{opacity:.45}
-.days button.has,.key .has{background:var(--bg);color:var(--ink);font-weight:600}
-.days button.has::after,.key .has::after{content:"";position:absolute;left:50%;bottom:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor}
-.days button.now,.key .now{background:var(--main);color:var(--on);font-weight:600}
-.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:16px;font-size:14px}
-.key span{display:flex;align-items:center;gap:7px}
-.key i{width:22px;height:22px;border-radius:4px;position:relative;border:1px solid var(--line)}
-.key .has::after{bottom:7px}
-.sum{text-align:center;margin-top:14px;font-weight:600}
-#leaf{margin-top:16px}
-#leaf .turn{display:flex;align-items:center;justify-content:space-between;margin:0 -14px}
-#leaf .sheet{padding:20px 22px}
-#leaf .say{flex:1;padding:0 4px;min-height:150px}
-.days button.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+/* 백업 */
+#bk{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}
+.bk{display:flex;align-items:center;gap:18px;color:var(--main)}.bk h2{font-size:15px;margin-right:auto}
+.bk button{border:0;padding:0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+#bk-msg{color:var(--soft);font-size:14px;line-height:1.5}#bk-msg.warn{color:var(--red);font-weight:600}
+#ask{margin-top:12px;border:2px solid var(--main);padding:14px}#askmsg{margin-bottom:12px}
 </style>
 <section id="v-list" aria-label="모아보기" hidden>
   <div class="note" data-demo hidden>예시 기록을 보고 있어요. 저장되지 않습니다.<br><button data-demo-off>예시 끝내기</button></div>
   <div id="tools">
     <div class="seg"><button id="s-cal">월별보기</button><button id="s-all">모아보기</button></div>
-    <div class="bar" id="sbar"><button class="arw" id="f-open" aria-label="검색하기"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>
-    <div class="bar" id="fbar" hidden><input class="field" id="find" type="search" placeholder="한마디에서 찾기" aria-label="한마디에서 찾기"><button id="f-no">취소</button></div>
-    <div class="bar" id="bar"><h3 id="bar-m"></h3><div class="ord" role="group" aria-label="정렬"><button id="s-new">최신순</button><button id="s-old">날짜순</button></div></div>
+    <div id="fbar" hidden><input class="field" id="find" type="search" placeholder="한마디에서 찾기" aria-label="한마디에서 찾기"><button id="f-no">취소</button></div>
+    <div class="tool" id="bar" role="group" aria-label="정렬과 찾기"><button id="s-new">최신순</button><button id="s-old">날짜순</button><button id="f-open" aria-label="검색하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>찾기</button></div>
   </div>
-  <div class="cal" id="cal" hidden>
-    <header><button class="arw" id="m-prev" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong id="m-name" aria-live="polite"></strong><button class="arw" id="m-next" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></header>
-    <div class="days" id="days"></div>
-    <div class="key"><span><i class="now"></i>오늘</span><span><i class="has"></i>기록한 날</span><span><i></i>기록 없는 날</span></div>
-    <p class="sum" id="m-sum"></p>
+  <div id="cal" hidden>
+    <div id="m-en" lang="en" aria-hidden="true"></div>
+    <div>
+      <header class="two"><button class="arw" id="m-prev" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong id="m-name" aria-live="polite"></strong><button class="arw" id="m-next" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></header>
+      <div class="days" id="days"></div>
+    </div>
+    <div id="belt"><span>기록 띠</span><div id="belt-d" aria-hidden="true"></div><b id="belt-n"></b></div>
   </div>
-  <div id="leaf" role="region" aria-label="선택한 날의 한마디" hidden><div class="sheet"><div class="turn">
-    <button class="arw" id="d-prev" aria-label="이전 기록"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="say"><p id="d-say" aria-live="polite"></p></div>
-    <button class="arw" id="d-next" aria-label="다음 기록"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div><button id="d-share">공유하기</button></div></div>
-  <div class="list" id="list"></div>
+  <div id="leaf" class="box" role="region" aria-label="선택한 날의 한마디" hidden>
+    <h2 id="d-day"></h2>
+    <div class="say"><button class="arw" id="d-prev" aria-label="이전 기록"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p id="d-say" aria-live="polite"></p><button class="arw" id="d-next" aria-label="다음 기록"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="cells"><span id="m-sum"></span><button id="d-share">공유하기</button></div>
+  </div>
+  <div id="list"></div>
+
   <button id="more" hidden style="width:100%;margin-top:16px">더 보기</button>
-  <div class="rest" id="bk">
-    <h2>기록 백업</h2>
+  <div id="bk">
+    <div class="bk"><h2>기록 백업</h2><button id="load">불러오기</button><button id="bk-save">txt로 저장</button></div>
     <p id="bk-msg"></p>
-    <div class="row"><button id="load">불러오기</button><button class="go" id="bk-save">txt로 저장</button></div>
     <input type="file" id="pick" accept=".txt,text/plain" hidden>
     <div id="ask" hidden><p id="askmsg"></p><div class="row"><button id="no">취소</button><button class="go" id="yes">불러오기</button></div></div>
   </div>
-  <style>#bk{margin-top:40px}#bk h2{font-size:20px}#bk-msg{color:var(--soft);font-size:15px}#bk-msg.warn{color:var(--red);font-weight:600}</style>
 </section>
 
-<style>
-.rest{margin-top:36px;border-top:1.5px solid var(--ink);padding-top:20px}
-.rest h2{font-size:24px;margin-bottom:8px}.rest p{margin-bottom:14px}
-</style>
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;background:var(--paper);border-top:2px solid var(--tin);padding-bottom:var(--sab)}
-nav div{max-width:600px;margin:auto;display:flex}
-nav button{flex:1;border:0;font-weight:700;border-radius:0;min-height:60px;padding:0 4px;color:var(--soft)}
-nav button[aria-current]{background:var(--tin);color:#f3f1e6}
+nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--paper);border-top:1.5px solid var(--main);padding-bottom:var(--sab)}
+nav div{max-width:480px;margin:auto;display:flex}
+nav button{flex:1;border:0;font-weight:500;min-height:58px;padding:0 4px;color:var(--soft)}
+nav button[aria-current]{color:var(--main);font-weight:800;box-shadow:inset 0 4px}
 nav button:focus-visible{outline-offset:-4px}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + var(--sab));max-width:460px;margin:auto;background:var(--ink);color:var(--paper);padding:13px 16px;border-radius:6px;text-align:center}
+#toast{position:fixed;z-index:4;left:16px;right:16px;bottom:calc(76px + var(--sab));max-width:448px;margin:auto;background:var(--ink);color:var(--paper);padding:13px 16px;text-align:center}
 </style>
 <nav><div><button data-v="today">오늘</button><button data-v="list">모아보기</button></div></nav>
   <dialog class="pop" id="card" aria-labelledby="card-t">

@@ -31,11 +31,11 @@ function drawBk(){
 }
 const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
 const grow=()=>{const t=$('#txt');t.style.height='auto';t.style.height=t.scrollHeight+'px'};
-// 글이 길어지면 정한 줄 수에 들어갈 때까지 글자를 줄입니다. (24px → 16px)
-function fit(el,text,lines){
+// 글이 길어지면 정한 줄 수에 들어갈 때까지 글자를 줄입니다. (22px → 16px)
+function fit(el,text,lines,max=22){
   const box=el.parentElement, m=document.createElement('p');
   m.textContent=text||'가';m.style.cssText='position:absolute;visibility:hidden;width:'+el.clientWidth+'px';box.append(m);
-  let n=24;for(;;n--){box.style.setProperty('--fs',n+'px');if(n<=16||m.offsetHeight<=n*1.55*lines+2)break}
+  let n=max;for(;;n--){box.style.setProperty('--fs',n+'px');if(n<=16||m.offsetHeight<=n*1.5*lines+2)break}
   m.remove();
 }
 const cut=s=>{let a=seg?[...seg.segment(s)].map(x=>x.segment):[...s];while(len(clean(a.join('')))>MAX)a.pop();return a.join('')};
@@ -52,8 +52,8 @@ function limit(composing){
 
 function count(){
   const n=len(clean($('#txt').value));
-  $('#cnt').textContent=full?`${MAX}자까지만 쓸 수 있어요 (${Math.min(n,MAX)}/${MAX})`:`${n}/${MAX}`;
-  $('#cnt').className='cnt'+(full?' sun':'');
+  $('#cnt').textContent=`${n}/${MAX}`;$('#cnt').className='cnt'+(full?' sun':'');
+  $('#over').textContent=full?`${MAX}자까지만 쓸 수 있어요`:'';$('#over').hidden=!full;$('#talk').classList.toggle('warn',full);
   $('#preview').disabled=!n||n>MAX;
 }
 // 음력과 간지. 음력을 모르는 브라우저에서는 그 칸만 비워 둡니다.
@@ -81,7 +81,7 @@ function leaf(d){
 // 자정까지 남은 시간
 function drawLeft(){
   const n=new Date(), t=Math.ceil((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/6e4), h=Math.floor(t/60), m=t%60;
-  $('#left').textContent=`(${[h&&h+'시간',m&&m+'분'].filter(Boolean).join(' ')} 남음)`;
+  $('#left').textContent=`${[h&&h+'시간',m&&m+'분'].filter(Boolean).join(' ')} 남음`;
 }
 function drawToday(){
   const d=day(today), done=Object.hasOwn(real,today);
@@ -92,10 +92,10 @@ function drawToday(){
   $('#txt').hidden=!w;$('#shown').hidden=w;$('#cnt').hidden=mode==='done';
   $('#shown').textContent=mode==='done'?real[today]:clean($('#txt').value);
   $('#b-write').hidden=mode==='done';$('#fix').hidden=mode!=='done';
-  $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today .sheet').classList.toggle('dim',editing&&w);$('#v-today .sheet').classList.toggle('done',mode==='done');drawLeft();
+  $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today').classList.toggle('dim',editing&&w);drawLeft();
   $('#msg').textContent=mode==='done'?'오늘의 한마디를 남겼어요':'오늘의 한마디';
-  if(w){good=$('#txt').value;full=false;count();fit($('#txt'),$('#txt').value||$('#txt').placeholder,2);grow()}
-  else fit($('#shown'),$('#shown').textContent,2);
+  if(w){good=$('#txt').value;full=false;count();fit($('#txt'),$('#txt').value||$('#txt').placeholder,3);grow()}
+  else{full=false;$('#over').hidden=true;$('#talk').classList.remove('warn');fit($('#shown'),$('#shown').textContent,3)}
 }
 const shift=(m,n)=>key(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7);
 function drawCal(){
@@ -103,14 +103,14 @@ function drawCal(){
   if(month<first)month=first;if(month>last)month=last;
   if(!open||!open.startsWith(month)||!Object.hasOwn(recs(),open))open=ks.filter(k=>k.startsWith(month)).pop()||null;
   const [y,m]=month.split('-').map(Number), n=new Date(y,m,0).getDate(), box=$('#days');
-  $('#m-name').textContent=`${y}년 ${m}월`;$('#m-prev').disabled=month<=first;$('#m-next').disabled=month>=last;
+  $('#m-name').textContent=`${y}年 ${m}月`;$('#m-en').textContent=EN[m-1];$('#m-prev').disabled=month<=first;$('#m-next').disabled=month>=last;
   box.replaceChildren();
   [...D].forEach((c,i)=>{const b=document.createElement('b');b.textContent=c;b.className=i?i===6?'sat':'':'sun';box.append(b)});
   for(let i=1;i<=n;i++){
     const k=`${month}-${pad(i)}`, has=Object.hasOwn(recs(),k), now=k===today, b=document.createElement('button');
     b.textContent=i;b.dataset.k=k;
     if(i===1)b.style.gridColumnStart=new Date(y,m-1,1).getDay()+1;
-    b.className=[has&&'has',now&&'now',k===open&&'sel',k>today&&'later'].filter(Boolean).join(' ');
+    b.className=[tone(new Date(y,m-1,i)),has&&'has',now&&'now',k===open&&'sel',k>today&&'later'].filter(Boolean).join(' ');
     b.setAttribute('aria-label',`${m}월 ${i}일${now?', 오늘':''}, ${has?'기록 있음':'기록 없음'}`);
     if(now)b.setAttribute('aria-current','date');
     if(has){b.setAttribute('aria-pressed',k===open);b.onclick=()=>{openDay(k);$(`#days [data-k="${k}"]`)?.focus();$('#leaf').scrollIntoView({block:'nearest',behavior:'smooth'})}}
@@ -118,14 +118,16 @@ function drawCal(){
     else b.disabled=true;
     box.append(b);
   }
-  $('#m-sum').textContent=`이달의 한마디 ${ks.filter(k=>k.startsWith(month)).length}개`;
+  const sum=ks.filter(k=>k.startsWith(month)).length;
+  $('#m-sum').textContent=`이달의 한마디 ${sum}개`;$('#belt-n').textContent=`${sum}/${n}`;
+  $('#belt-d').replaceChildren(...Array.from({length:n},(_,i)=>{const e=document.createElement('i');if(Object.hasOwn(recs(),`${month}-${pad(i+1)}`))e.className='on';return e}));
   fillLeaf();
 }
 function fillLeaf(){
   $('#leaf').hidden=!open;if(!open)return;
   const ks=Object.keys(recs()).sort(), i=ks.indexOf(open), d=day(open);
-  $('#d-say').textContent=recs()[open];$('#leaf').setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일의 한마디`);
-  fit($('#d-say'),recs()[open],3);
+  $('#d-say').textContent=recs()[open];$('#d-day').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${D[d.getDay()]}요일`;$('#leaf').setAttribute('aria-label',`${d.getMonth()+1}월 ${d.getDate()}일의 한마디`);
+  fit($('#d-say'),recs()[open],3,20);
   $('#d-share').hidden=!!demo;
   $('#d-prev').disabled=i===0;$('#d-next').disabled=i===ks.length-1;
 }
@@ -134,7 +136,7 @@ function turn(n){const ks=Object.keys(recs()).sort(),k=ks[ks.indexOf(open)+n];if
 function drawList(){
   drawBk();
   const isCal=sort==='cal';
-  $('#s-cal').setAttribute('aria-pressed',isCal);$('#s-all').setAttribute('aria-pressed',!isCal);$('#bar').hidden=isCal;$('#sbar').hidden=isCal||finding;$('#fbar').hidden=isCal||!finding;
+  $('#s-cal').setAttribute('aria-pressed',isCal);$('#s-all').setAttribute('aria-pressed',!isCal);$('#bar').hidden=isCal;$('#f-open').hidden=finding;$('#fbar').hidden=isCal||!finding;
   $('#cal').hidden=!isCal||!Object.keys(recs()).length;
   $('#list').hidden=!$('#cal').hidden;$('#leaf').hidden=true;
   if(!$('#cal').hidden)drawCal();
@@ -153,7 +155,7 @@ function drawList(){
   let cur='',ol;
   for(const k of hit.slice(0,shown)){
     const d=day(k),m=k.slice(0,7);
-    if(m!==cur){const h=cur?document.createElement('h3'):$('#bar-m');cur=m;h.textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월`;ol=document.createElement('ol');h.id?box.append(ol):box.append(h,ol)}
+    if(m!==cur){const h=document.createElement('h3'),c=document.createElement('small'),w=document.createElement('div');cur=m;c.textContent=`${hit.filter(x=>x.startsWith(m)).length}개`;h.append(`${d.getFullYear()}年 ${d.getMonth()+1}月`,c);ol=document.createElement('ol');w.className='tb';w.append(h,ol);box.append(w)}
     const li=document.createElement('li'),t=document.createElement('time'),s=document.createElement('small'),p=document.createElement('p');
     t.dateTime=k;t.className=tone(d);s.textContent=D[d.getDay()];t.append(d.getDate(),s);p.textContent=recs()[k];li.append(t,p);ol.append(li);
   }
@@ -176,7 +178,7 @@ $('#txt').value=cut(get(DRAFT)||'');
 const typed=composing=>{
   limit(composing);const v=$('#txt').value;
   if(!editing&&!full||!editing&&!composing)put(DRAFT,v);
-  count();fit($('#txt'),v||$('#txt').placeholder,2);grow();
+  count();fit($('#txt'),v||$('#txt').placeholder,3);grow();
 };
 $('#txt').addEventListener('input',e=>typed(e.isComposing));
 $('#txt').addEventListener('compositionend',()=>typed(false));
@@ -280,8 +282,8 @@ $('#yes').onclick=async()=>{
 const tick=()=>{const k=key(new Date());if(k!==today){today=k;real=read();if(editing){stopEdit();toast('자정이 지나 어제의 한마디는 더 고칠 수 없어요.')}if(mode==='check')mode='write';draw()}else drawLeft()};
 setInterval(tick,20000);document.addEventListener('visibilitychange',tick);
 const refit=()=>{
-  if(view==='today'){const w=mode==='write';fit(w?$('#txt'):$('#shown'),w?$('#txt').value||$('#txt').placeholder:$('#shown').textContent,2);if(w)grow()}
-  else if(!$('#leaf').hidden)fit($('#d-say'),$('#d-say').textContent,3);
+  if(view==='today'){const w=mode==='write';fit(w?$('#txt'):$('#shown'),w?$('#txt').value||$('#txt').placeholder:$('#shown').textContent,3);if(w)grow()}
+  else if(!$('#leaf').hidden)fit($('#d-say'),$('#d-say').textContent,3,20);
 };
 addEventListener('resize',refit);document.fonts?.addEventListener?.('loadingdone',refit);
 draw();
