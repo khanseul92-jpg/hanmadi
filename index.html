@@ -10,13 +10,13 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="오늘의 한마디">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Serif+KR:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Serif+KR:wght@500;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 /* 색: 밝은 화면 / 어두운 화면 */
-:root{color-scheme:light dark;--paper:#f6f3df;--ink:#12291b;--soft:#48604d;--line:#b9cdb9;--main:#14603a;--on:#f6f3df;--has:#c5dbc3;--red:#b8281c;--blue:#1f3fae;--off:#c9cdb8;--t-hint:#6a7366;--t-type:#111;--t-done:#111}
-@media(prefers-color-scheme:dark){:root{--paper:#121212;--ink:#f2f2f2;--soft:#b4b4b4;--line:#3c3c3c;--main:#ededed;--on:#121212;--has:#484848;--red:#ff9d8f;--blue:#a9c3ff;--off:#4a4a4a;--t-hint:#9a9a9a;--t-type:#fff;--t-done:#fff}}
+:root{color-scheme:light dark;--paper:#f6f3df;--ink:#12291b;--soft:#48604d;--line:#b9cdb9;--main:#14603a;--on:#f6f3df;--has:#c5dbc3;--red:#b8281c;--blue:#1f3fae;--off:#c9cdb8;--t-hint:#6a7366;--t-type:#14603a;--t-done:#14603a}
+@media(prefers-color-scheme:dark){:root{--paper:#121212;--ink:#f2f2f2;--soft:#b4b4b4;--line:#3c3c3c;--main:#ededed;--on:#121212;--has:#484848;--red:#ff9d8f;--blue:#a9c3ff;--off:#4a4a4a;--t-hint:#9a9a9a;--t-type:#ededed;--t-done:#ededed}}
 :root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--ui:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;--serif:"Noto Serif KR","AppleMyungjo",serif;--big:Anton,Impact,"Arial Narrow",sans-serif;--nav:60px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -43,7 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 .cells>*+*{border-left:1.5px solid var(--main)!important}
 .cells>[hidden]+*{border-left:0!important}
 .cells button:focus-visible{outline-offset:-4px}
-.say p,.say textarea{font:300 var(--fs,22px)/1.5 var(--ui);letter-spacing:-.01em;text-align:center}
+.say p,.say textarea{font:500 var(--fs,22px)/1.5 var(--serif);letter-spacing:-.01em;text-align:center}
 .say p{color:var(--t-done);text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -93,7 +93,7 @@ body[data-view=today] main{padding-top:0;padding-bottom:calc(var(--nav) + var(--
 .pop::backdrop{background:rgb(8 28 16/.62)}
 .pop strong{display:block;font-size:19px;line-height:1.4}
 .pop p{margin:8px 0 20px;font-size:15px;color:var(--soft)}
-.pop #swap-s{margin:16px 0 0;padding:16px 8px;border-block:4px double var(--main);font:300 20px/1.5 var(--ui);color:var(--t-done);text-wrap:balance}.pop #swap-s+p{margin-top:14px}
+.pop #swap-s{margin:16px 0 0;padding:16px 8px;border-block:4px double var(--main);font:500 20px/1.5 var(--serif);color:var(--t-done);text-wrap:balance}.pop #swap-s+p{margin-top:14px}
 #card{width:min(400px,calc(100% - 28px));padding:20px 16px 16px}
 #card .seg{margin:14px 0 12px}#card .row>*{flex:1 1 100px;padding:0 10px}#card .seg button{font-size:15px}
 #pic{display:grid;place-items:center;height:min(46svh,430px)}#pic img{display:block;max-width:100%;max-height:min(46svh,430px);box-shadow:0 0 0 1px var(--line)}
@@ -176,7 +176,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke
 .tb li{display:grid;grid-template-columns:72px minmax(0,1fr);border-top:1.5px solid var(--main);min-height:68px}
 .tb time{display:flex;align-items:center;justify-content:center;gap:5px;border-right:1.5px solid var(--main);font:400 31px/1 var(--big)}
 .tb time small{font:700 13px/1 var(--ui)}
-.tb li p{align-self:center;padding:9px 12px;font:300 17px/1.45 var(--ui);color:var(--t-done);text-wrap:pretty}
+.tb li p{align-self:center;padding:9px 12px;font:500 16.5px/1.5 var(--serif);color:var(--t-done);text-wrap:pretty}
 .empty{border:2px solid var(--main);padding:36px 20px;text-align:center}
 .empty button{margin-top:16px}
 /* 백업 */

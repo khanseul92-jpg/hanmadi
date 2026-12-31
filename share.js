@@ -1,7 +1,7 @@
 // 하루 한 장을 이미지로 그립니다. 서버로 보내지 않고 이 기기 안에서만 만듭니다.
 const EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-const WD='일월화수목금토', SERIF='"Noto Serif KR","AppleMyungjo",serif', SAY='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif', BIG='Anton,Impact,sans-serif';
-const C={paper:'#f6f3df',main:'#14603a',line:'#b9cdb9',ink:'#111',red:'#b8281c',blue:'#1f3fae'};
+const WD='일월화수목금토', SERIF='"Noto Serif KR",serif', SAY='"Pretendard Variable",sans-serif', BIG='Anton,sans-serif';
+const C={paper:'#f6f3df',main:'#14603a',line:'#b9cdb9',red:'#b8281c',blue:'#1f3fae'};
 // 가로, 세로, 종이 너비(배율 기준), 위아래로 비워 둘 여백
 export const SIZES={feed:[1080,1350,430,14],story:[1080,1920,390,72]};
 
@@ -18,13 +18,15 @@ function wrap(x,text,max){
 // 세 줄에 들어갈 때까지 글자를 줄이고, 줄 길이를 고르게 나눕니다.
 function fitText(x,text,max){
   let n=23,lines;
-  for(;;n--){x.font=`300 ${n}px ${SAY}`;lines=wrap(x,text,max);if(lines.length<=3||n<=16)break}
+  for(;;n--){x.font=`500 ${n}px ${SERIF}`;lines=wrap(x,text,max);if(lines.length<=3||n<=16)break}
   for(let w=max-6;w>max*.45;w-=6){const l=wrap(x,text,w);if(l.length>lines.length)break;lines=l}
   return {n,lines};
 }
 export async function makeImage({date,text,lunar,ganji,size='feed'}){
   const [W,H,U,P]=SIZES[size], all=text+'0123456789年月日요오늘의한마디당신의하루를한줄로모읍니다음력윤달'+WD+ganji+lunar;
-  await Promise.race([Promise.all([`400 100px Anton`,`900 30px "Noto Serif KR"`,`300 20px "Pretendard Variable"`,`700 14px "Pretendard Variable"`].map(f=>document.fonts.load(f,all+EN.join('')).catch(()=>{}))),new Promise(r=>setTimeout(r,6000))]);
+  // 글꼴이 모두 준비됐을 때만 그립니다. 다른 글꼴이 섞인 이미지가 나가지 않게 합니다.
+  const ready=await Promise.race([Promise.all(['400 100px Anton','900 30px "Noto Serif KR"','500 20px "Noto Serif KR"','400 14px "Pretendard Variable"'].map(f=>document.fonts.load(f,f.includes('Anton')?'0123456789':all+EN.join('')))),new Promise((_,no)=>setTimeout(()=>no(new Error('font')),10000))]);
+  if(ready.some(a=>!a.length))throw new Error('font');
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const x=cv.getContext('2d'), k=W/U, L=16, R=U-16, B=R-L, end=H/k-P;
   x.scale(k,k);x.textBaseline='alphabetic';
@@ -52,7 +54,7 @@ export async function makeImage({date,text,lunar,ganji,size='feed'}){
   // 한마디
   frame(L,box,B,118,2);
   const {n,lines}=fitText(x,text,B-32), lh=n*1.5;
-  lines.forEach((t,i)=>put(t,mid,box+59-lines.length*lh/2+lh*(i+.5)+n*.35,`300 ${n}px ${SAY}`,C.ink,'center'));
+  lines.forEach((t,i)=>put(t,mid,box+59-lines.length*lh/2+lh*(i+.5)+n*.35,`500 ${n}px ${SERIF}`,C.main,'center'));
   // 상호
   rect(C.line,L,ad,B,1);rect(C.main,L,ad+13,50,50);put('한',L+25,ad+46.5,`900 24px ${SERIF}`,C.paper,'center');
   put('오늘의 한마디',L+64,ad+34,`900 18px ${SERIF}`,C.main);put('당신의 하루를 한 줄로 모읍니다',L+64,ad+55,`400 14px ${SAY}`,C.main);

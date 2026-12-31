@@ -202,7 +202,7 @@ async function drawCard(){
     shareFile=new File([blob],`오늘의한마디_${shareKey}.png`,{type:'image/png'});
     const img=new Image();img.alt=`${d.getMonth()+1}월 ${d.getDate()}일 일력 이미지: ${recs()[shareKey]}`;img.onload=()=>URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(blob);
     box.replaceChildren(img);$('#card-go').disabled=false;
-  }catch{if(no===shareNo)box.textContent='이미지를 만들지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'}
+  }catch{if(no===shareNo)box.textContent='글꼴을 불러오지 못해 이미지를 만들지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'}
 }
 function openCard(k){if(!Object.hasOwn(recs(),k))return;shareKey=k;$('#card-go').textContent=phoneShare()?'공유하기':'이미지 저장';$('#card').showModal();drawCard()}
 $('#share').onclick=()=>{tick();if(mode==='done')openCard(today)};
