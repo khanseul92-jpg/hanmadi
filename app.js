@@ -35,7 +35,9 @@ const grow=()=>{const t=$('#txt');t.style.height='auto';t.style.height=t.scrollH
 function fit(el,text,lines,max=22){
   const box=el.parentElement, m=document.createElement('p');
   m.textContent=text||'가';m.style.cssText='position:absolute;visibility:hidden;width:'+el.clientWidth+'px';box.append(m);
-  let n=max;for(;;n--){box.style.setProperty('--fs',n+'px');if(n<=16||m.offsetHeight<=n*1.5*lines+2)break}
+  const lh=parseFloat(getComputedStyle(m).lineHeight), today=box.id==='pad';
+  let n=today?Math.min(21,Math.floor(lh*.69)):max;
+  for(;;n--){box.style.setProperty('--fs',n+'px');if(n<=15||m.offsetHeight<=(today?lh:n*1.5)*lines+2)break}
   m.remove();
 }
 const cut=s=>{let a=seg?[...seg.segment(s)].map(x=>x.segment):[...s];while(len(clean(a.join('')))>MAX)a.pop();return a.join('')};
@@ -71,12 +73,18 @@ function ganji(d){
   const n=(Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+17)%60;
   return `${'甲乙丙丁戊己庚辛壬癸'[n%10]}${'子丑寅卯辰巳午未申酉戌亥'[n%12]}日\n${JI[n%12]}의 날`;
 }
+// 원고지처럼 한 칸에 한 글자씩 넣습니다.
+function cells(q,a,n){const el=$(q);el.setAttribute('role','img');el.setAttribute('aria-label',a.join('')||'없음');el.replaceChildren(...Array.from({length:n},(_,i)=>{const e=document.createElement('i');e.textContent=a[i]||'';return e}))}
+$('#paper').innerHTML=('<div>'+'<i></i>'.repeat(15)+'</div>').repeat(5);
+// 입력란의 빈 곳을 눌러도 바로 쓸 수 있습니다.
+$('#pad').onclick=()=>{if(mode==='write')$('#txt').focus()};
 function leaf(d){
   $('#yr').textContent=`${d.getFullYear()}年`;$('#mo').textContent=`${d.getMonth()+1}月`;$('#en').textContent=EN[d.getMonth()];
   $('#num').className='num '+tone(d);$('#num').textContent=d.getDate();
   $('#ghost').textContent=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getDate();
-  $('#wd').className='wd '+tone(d);$('#wd').textContent=D[d.getDay()]+'요일';
-  $('#lunar').textContent=lunar(d);$('#ganji').textContent=ganji(d);
+  $('#wd').className='wd '+tone(d);cells('#wd',[...D[d.getDay()]+'요일'],3);
+  const l=lunar(d), m=l.match(/(\d+)월 (\d+)일/), [g,z]=ganji(d).split('\n');
+  cells('#lunar',m?[...(l.includes('윤달')?'윤달':'음력'),'',m[1],'월','',m[2],'일']:[],9);cells('#ganji',[...g,'',...z.replace(' ','')],9);
 }
 // 자정까지 남은 시간
 function drawLeft(){
@@ -90,7 +98,7 @@ function drawToday(){
   leaf(d);
   const w=mode==='write';
   $('#txt').hidden=!w;$('#shown').hidden=w;$('#cnt').hidden=mode==='done';
-  $('#shown').textContent=mode==='done'?real[today]:clean($('#txt').value);
+  $('#shown').textContent=mode==='done'?real[today]:clean($('#txt').value);$('#pad').style.cursor=w?'':'default';
   $('#b-write').hidden=mode==='done';$('#fix').hidden=mode!=='done';
   $('#quit').hidden=!editing;$('#preview').textContent=editing?'다시 등록하기':'등록하기';$('#v-today').classList.toggle('dim',editing&&w);drawLeft();
   $('#msg').textContent=mode==='done'?'오늘의 한마디를 남겼어요':'오늘의 한마디';
@@ -202,7 +210,7 @@ async function drawCard(){
     shareFile=new File([blob],`오늘의한마디_${shareKey}.png`,{type:'image/png'});
     const img=new Image();img.alt=`${d.getMonth()+1}월 ${d.getDate()}일 일력 이미지: ${recs()[shareKey]}`;img.onload=()=>URL.revokeObjectURL(img.src);img.src=URL.createObjectURL(blob);
     box.replaceChildren(img);$('#card-go').disabled=false;
-  }catch{if(no===shareNo)box.textContent='글꼴을 불러오지 못해 이미지를 만들지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'}
+  }catch{if(no===shareNo)box.textContent='이미지를 만들지 못했어요. 닫고 다시 눌러 주세요.'}
 }
 function openCard(k){if(!Object.hasOwn(recs(),k))return;shareKey=k;$('#card-go').textContent=phoneShare()?'공유하기':'이미지 저장';$('#card').showModal();drawCard()}
 $('#share').onclick=()=>{tick();if(mode==='done')openCard(today)};
